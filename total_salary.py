@@ -1,5 +1,5 @@
 def total_salary(path):
-    """Читає файл із заробітними платами (Ім'я,Сума) і повертає (total, average)."""
+    # читаем файл построчно
     total = 0
     count = 0
     try:
@@ -13,12 +13,12 @@ def total_salary(path):
                     total += int(salary)
                     count += 1
                 except ValueError:
-                    print(f"Пропущено некоректний рядок: {line}")
+                    print(f"битая строка {line}")
     except FileNotFoundError:
-        print(f"Файл не знайдено: {path}")
+        print(f"файла нет {path}")
         return 0, 0
     except OSError as e:
-        print(f"Помилка читання файлу: {e}")
+        print(f"не читается {e}")
         return 0, 0
 
     average = total / count if count else 0
@@ -27,4 +27,4 @@ def total_salary(path):
 
 if __name__ == "__main__":
     total, average = total_salary("salary_file.txt")
-    print(f"Загальна сума заробітної плати: {total}, Середня заробітна плата: {average}")
+    print(f"всего зарплат: {total} средняя: {average}")
