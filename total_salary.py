@@ -1,5 +1,4 @@
 def total_salary(path):
-    # читаем файл построчно
     total = 0
     count = 0
     try:
