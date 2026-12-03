@@ -6,7 +6,7 @@ def parse_input(user_input):
 
 def add_contact(args, contacts):
     if len(args) != 2:
-        return "Invalid command. Usage: add [ім'я] [номер телефону]"
+        return "кинь имя и номер нормально"
     name, phone = args
     contacts[name] = phone
     return "Contact added."
@@ -14,26 +14,26 @@ def add_contact(args, contacts):
 
 def change_contact(args, contacts):
     if len(args) != 2:
-        return "Invalid command. Usage: change [ім'я] [новий номер телефону]"
+        return "кинь имя и номер нормально"
     name, phone = args
     if name not in contacts:
-        return f"Контакт '{name}' не знайдено."
+        return f"нет такого контакта {name}"
     contacts[name] = phone
     return "Contact updated."
 
 
 def show_phone(args, contacts):
     if len(args) != 1:
-        return "Invalid command. Usage: phone [ім'я]"
+        return "кинь имя нормально"
     name = args[0]
     if name not in contacts:
-        return f"Контакт '{name}' не знайдено."
+        return f"нет такого контакта {name}"
     return contacts[name]
 
 
 def show_all(contacts):
     if not contacts:
-        return "Контактів поки немає."
+        return "пусто тут ничего нет"
     lines = [f"{name}: {phone}" for name, phone in contacts.items()]
     return "\n".join(lines)
 
