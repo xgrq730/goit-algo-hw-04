@@ -22,5 +22,4 @@ def get_cats_info(path):
 
 
 if __name__ == "__main__":
-    # просто проверка что работает
     print(get_cats_info("cats_file.txt"))
