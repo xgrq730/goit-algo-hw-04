@@ -5,7 +5,6 @@ try:
     from colorama import Fore, Style, init
     init(autoreset=True)
 except ImportError:
-    # если колорама не стоит забиваем на цвет
     class _NoColor:
         def __getattr__(self, name):
             return ""
